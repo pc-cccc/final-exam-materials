@@ -10,3 +10,9 @@
 ## 自制
 
 管理学：[《管理学》教材重点名词解释与简答题（有答案）.docx](%E7%AE%A1%E7%90%86%E5%AD%A6/%E3%80%8A%E7%AE%A1%E7%90%86%E5%AD%A6%E3%80%8B%E6%95%99%E6%9D%90%E9%87%8D%E7%82%B9%E5%90%8D%E8%AF%8D%E8%A7%A3%E9%87%8A%E4%B8%8E%E7%AE%80%E7%AD%94%E9%A2%98%EF%BC%88%E6%9C%89%E7%AD%94%E6%A1%88%EF%BC%89.docx)
+
+资料来源：B站 [马工程《管理学》](https://www.bilibili.com/video/BV1FPz2YNEN3/?spm_id_from=333.1391.0.0&p=11&vd_source=f7cfb469e2cd092bc3c79c8cd1381265)
+
+- [马工程《管理学》大纲（在线预览）](preview/management-outline.html) · [Word 下载](%E7%AE%A1%E7%90%86%E5%AD%A6/%E9%A9%AC%E5%B7%A5%E7%A8%8B%E3%80%8A%E7%AE%A1%E7%90%86%E5%AD%A6%E3%80%8B%E5%A4%A7%E7%BA%B2.docx)
+- [马工程—管理学（PDF）](%E7%AE%A1%E7%90%86%E5%AD%A6/%E9%A9%AC%E5%B7%A5%E7%A8%8B%E2%80%94%E7%AE%A1%E7%90%86%E5%AD%A6.pdf)
+- [111马工程-管理学-背诵笔记（PDF）](%E7%AE%A1%E7%90%86%E5%AD%A6/111%E9%A9%AC%E5%B7%A5%E7%A8%8B-%E7%AE%A1%E7%90%86%E5%AD%A6-%E8%83%8C%E8%AF%B5%E7%AC%94%E8%AE%B0.pdf)
