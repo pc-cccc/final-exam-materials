@@ -59,7 +59,7 @@
       rel.assets.forEach(function (a) { counts[a.name] = a.download_count; });
       targets.forEach(function (t) {
         var n = counts[t.key];
-        if (typeof n !== 'number' || n <= 0) return;
+        if (typeof n !== 'number') return;
         t.el.textContent = '浏览 ' + n + ' 次';
         if (t.el.tagName === 'DIV') t.el.style.display = 'block';
       });

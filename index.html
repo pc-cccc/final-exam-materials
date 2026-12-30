@@ -60,7 +60,7 @@
   <img class="preview" src="files-preview.png" alt="资料文件一览" width="997" height="777">
 
   <p class="note">
-    提示：点击下方蓝色标题进入网页版，可在线浏览、搜索与复制；需要打印或填写时再下载 Word 原件。最后更新：2026-12-31 02:43。
+    提示：点击下方蓝色标题进入网页版，可在线浏览、搜索与复制；需要打印或填写时再下载 Word 原件。最后更新：2026-12-31 03:17。
   </p>
 
   <section aria-labelledby="official">
@@ -246,7 +246,7 @@
     load('views', function (counts) {
       Array.prototype.forEach.call(document.querySelectorAll('span[data-vc]'), function (s) {
         var n = counts[s.getAttribute('data-vc')];
-        if (typeof n !== 'number' || n <= 0) return;
+        if (typeof n !== 'number') return;
         s.textContent = ' · 浏览 ' + n + ' 次';
       });
     });
