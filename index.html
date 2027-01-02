@@ -216,24 +216,63 @@
 </footer>
 <script>
 (function () {
-  var API = 'https://api.github.com/repos/pc-cccc/final-exam-materials/releases/tags/';
-  var RELEASE = 'https://github.com/pc-cccc/final-exam-materials/releases/download/views/';
+  var REPO = 'pc-cccc/final-exam-materials';
+  var API = 'https://api.github.com/repos/' + REPO + '/releases/tags/';
+  var MIRROR = 'https://ungh.cc/repos/' + REPO + '/releases';
+  var RELEASE = 'https://github.com/' + REPO + '/releases/download/views/';
+  var CACHE = 'fex-counts-v1';
 
   // 记录本站总访问量（复用 views release 计数器）
   try {
     fetch(RELEASE + 'view-total?t=' + Date.now(), { mode: 'no-cors', cache: 'no-store' }).catch(function () {});
   } catch (e) {}
+  function cacheGet() {
+    try { return JSON.parse(localStorage.getItem(CACHE) || '{}'); } catch (e) { return {}; }
+  }
+
+  function normalize(assets) {
+    var counts = {};
+    (assets || []).forEach(function (a) {
+      var name = a.name || (a.downloadUrl || '').split('/').pop();
+      var n = typeof a.download_count === 'number' ? a.download_count : a.downloadCount;
+      if (name && typeof n === 'number') counts[name] = n;
+    });
+    return counts;
+  }
+
   function load(tag, cb) {
     if (!window.fetch) return;
+    var cached = cacheGet()[tag];
+    if (cached) cb(cached); // 先用本地缓存即时显示
+
+    function apply(counts) {
+      if (!counts || !Object.keys(counts).length) return;
+      var c = cacheGet();
+      c[tag] = counts;
+      try { localStorage.setItem(CACHE, JSON.stringify(c)); } catch (e) {}
+      cb(counts);
+    }
+
+    function viaMirror() {
+      fetch(MIRROR)
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.releases) return;
+          for (var i = 0; i < d.releases.length; i++) {
+            if (d.releases[i].tag === tag) return apply(normalize(d.releases[i].assets));
+          }
+        })
+        .catch(function () {});
+    }
+
+    // GitHub 官方 API 常因限流返回 403，失败时改用 ungh.cc 镜像
     fetch(API + tag)
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (rel) {
-        if (!rel || !rel.assets) return;
-        var counts = {};
-        rel.assets.forEach(function (a) { counts[a.name] = a.download_count; });
-        cb(counts);
+        if (rel && rel.assets) apply(normalize(rel.assets));
+        else viaMirror();
       })
-      .catch(function () {});
+      .catch(viaMirror);
   }
 
   var links = document.querySelectorAll('a[data-asset]');
@@ -268,7 +307,7 @@
       if (k.indexOf('view-') === 0) total += counts[k];
     });
     var el = document.getElementById('site-views');
-    if (el && total > 0) el.textContent = total;
+    if (el) el.textContent = total.toLocaleString();
   });
 })();
 </script>
