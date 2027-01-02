@@ -226,6 +226,21 @@
   var MIRROR = 'https://ungh.cc/repos/' + REPO + '/releases';
   var RELEASE = 'https://github.com/' + REPO + '/releases/download/views/';
   var CACHE = 'fex-counts-v1';
+  var SHIELDS = 'https://img.shields.io/github/downloads/' + REPO + '/views/total.json';
+
+  function setTotal(n) {
+    var el = document.getElementById('site-views');
+    if (el && typeof n === 'number' && n > 0) el.textContent = n.toLocaleString();
+  }
+
+  // shields 由服务端汇总 views 标签下全部计数，无需鉴权、不受 API 限流影响
+  fetch(SHIELDS)
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      var m = d && /([\d,]+)/.exec(d.message || '');
+      if (m) setTotal(parseInt(m[1].replace(/,/g, ''), 10));
+    })
+    .catch(function () {});
 
   // 记录本站总访问量（复用 views release 计数器）
   try {
@@ -312,7 +327,7 @@
       if (k.indexOf('view-') === 0) total += counts[k];
     });
     var el = document.getElementById('site-views');
-    if (el) el.textContent = total.toLocaleString();
+    if (el && el.textContent === '--') setTotal(total);
   });
 })();
 </script>
