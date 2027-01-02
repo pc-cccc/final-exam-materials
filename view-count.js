@@ -8,6 +8,7 @@
     '中国税制/中国税制期末复习课件.pdf': 'view-pdf-tax-courseware',
     '中级财务会计/中级财务会计实训 发学生版（2609）.pdf': 'view-pdf-accounting-training',
     '中级财务会计/中财实训(答案版）.pdf': 'view-pdf-accounting-training-answers',
+    '中级财务会计/《中级财务会计》第8版教材 刘永泽、陈立军主编.pdf': 'view-pdf-accounting-textbook',
     '管理学/马工程—管理学.pdf': 'view-pdf-management-ppt',
     '管理学/111马工程-管理学-背诵笔记.pdf': 'view-pdf-management-recitation',
     '线性代数/《线性代数》笔记-重要知识点及典型例题整.pdf': 'view-pdf-linear-algebra-notes',
