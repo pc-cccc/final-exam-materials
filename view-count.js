@@ -49,6 +49,7 @@
   if (!targets.length) return;
 
   targets.forEach(function (t) { beacon(t.key); });
+  beacon('view-total');
 
   if (!window.fetch) return;
   fetch(API)

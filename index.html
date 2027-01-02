@@ -210,10 +210,17 @@
   <a href="https://github.com/pc-cccc/final-exam-materials">GitHub 仓库</a>
   ·
   <a href="https://github.com/pc-cccc/final-exam-materials/issues">提交勘误 / 建议</a>
+  · 总浏览量 <span id="site-views">--</span> 次
 </footer>
 <script>
 (function () {
   var API = 'https://api.github.com/repos/pc-cccc/final-exam-materials/releases/tags/';
+  var RELEASE = 'https://github.com/pc-cccc/final-exam-materials/releases/download/views/';
+
+  // 记录本站总访问量（复用 views release 计数器）
+  try {
+    fetch(RELEASE + 'view-total?t=' + Date.now(), { mode: 'no-cors', cache: 'no-store' }).catch(function () {});
+  } catch (e) {}
   function load(tag, cb) {
     if (!window.fetch) return;
     fetch(API + tag)
@@ -255,6 +262,17 @@
         if (typeof n !== 'number') return;
         s.textContent = ' · 浏览 ' + n + ' 次';
       });
+      var total = counts['view-total'];
+      if (typeof total === 'number') {
+        document.getElementById('site-views').textContent = total;
+      }
+    });
+  } else {
+    load('views', function (counts) {
+      var total = counts['view-total'];
+      if (typeof total === 'number') {
+        document.getElementById('site-views').textContent = total;
+      }
     });
   }
 })();
