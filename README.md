@@ -31,4 +31,6 @@
 
 中级财务会计 15 次作业：[有答案 · 在线预览](preview/accounting-homework.html) · [Word 下载](%E4%B8%AD%E7%BA%A7%E8%B4%A2%E5%8A%A1%E4%BC%9A%E8%AE%A1/%E4%B8%AD%E7%BA%A7%E8%B4%A2%E5%8A%A1%E4%BC%9A%E8%AE%A1%E7%9A%8415%E6%AC%A1%E4%BD%9C%E4%B8%9A%EF%BC%88%E6%9C%89%E7%AD%94%E6%A1%88%EF%BC%89.docx) ｜ [无答案 · 在线预览](preview/accounting-homework-questions.html) · [Word 下载](%E4%B8%AD%E7%BA%A7%E8%B4%A2%E5%8A%A1%E4%BC%9A%E8%AE%A1/%E4%B8%AD%E7%BA%A7%E8%B4%A2%E5%8A%A1%E4%BC%9A%E8%AE%A1%E7%9A%8415%E6%AC%A1%E4%BD%9C%E4%B8%9A%EF%BC%88%E6%97%A0%E7%AD%94%E6%A1%88%EF%BC%89.docx)
 
+经济法 5 次作业：[有答案 · 在线预览](preview/jingjifa-homework.html) · [Word 下载](%E7%BB%8F%E6%B5%8E%E6%B3%95/%E7%BB%8F%E6%B5%8E%E6%B3%955%E6%AC%A1%E4%BD%9C%E4%B8%9A%EF%BC%88%E6%9C%89%E7%AD%94%E6%A1%88%EF%BC%89.docx) ｜ [无答案 · 在线预览](preview/jingjifa-homework-questions.html) · [Word 下载](%E7%BB%8F%E6%B5%8E%E6%B3%95/%E7%BB%8F%E6%B5%8E%E6%B3%955%E6%AC%A1%E4%BD%9C%E4%B8%9A%EF%BC%88%E6%97%A0%E7%AD%94%E6%A1%88%EF%BC%89.docx)
+
 线性代数：[复习题（无答案版）（PDF）](%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E5%A4%8D%E4%B9%A0%E9%A2%98%EF%BC%88%E6%97%A0%E7%AD%94%E6%A1%88%E7%89%88%EF%BC%89.pdf)
