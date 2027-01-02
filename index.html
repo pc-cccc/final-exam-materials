@@ -253,32 +253,25 @@
   }
 
   var views = document.querySelectorAll('a[data-view]');
-  if (views.length) {
-    Array.prototype.forEach.call(views, function (a) {
-      var s = document.createElement('span');
-      s.className = 'dl-count';
-      s.setAttribute('data-vc', a.getAttribute('data-view'));
-      a.parentNode.insertBefore(s, a.nextSibling);
+  Array.prototype.forEach.call(views, function (a) {
+    var s = document.createElement('span');
+    s.className = 'dl-count';
+    s.setAttribute('data-vc', a.getAttribute('data-view'));
+    a.parentNode.insertBefore(s, a.nextSibling);
+  });
+  load('views', function (counts) {
+    Array.prototype.forEach.call(document.querySelectorAll('span[data-vc]'), function (s) {
+      var n = counts[s.getAttribute('data-vc')];
+      if (typeof n !== 'number') return;
+      s.textContent = ' · 浏览 ' + n + ' 次';
     });
-    load('views', function (counts) {
-      Array.prototype.forEach.call(document.querySelectorAll('span[data-vc]'), function (s) {
-        var n = counts[s.getAttribute('data-vc')];
-        if (typeof n !== 'number') return;
-        s.textContent = ' · 浏览 ' + n + ' 次';
-      });
-      var total = counts['view-total'];
-      if (typeof total === 'number') {
-        document.getElementById('site-views').textContent = total;
-      }
+    var total = 0;
+    Object.keys(counts).forEach(function (k) {
+      if (k.indexOf('view-') === 0) total += counts[k];
     });
-  } else {
-    load('views', function (counts) {
-      var total = counts['view-total'];
-      if (typeof total === 'number') {
-        document.getElementById('site-views').textContent = total;
-      }
-    });
-  }
+    var el = document.getElementById('site-views');
+    if (el && total > 0) el.textContent = total;
+  });
 })();
 </script>
 </body>
